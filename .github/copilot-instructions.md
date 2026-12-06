@@ -32,6 +32,6 @@ Backend: json-server у kanban-backend/ (port 4000).
 - Never modify existing tests to make them pass. If a test fails, stop and explain why.
 - No any, @ts-ignore, or eslint-disable.
 - Store state must always be updated immutably.
-- Tests: prefer getByRole, use shared factories from src/test, and test user-visible behavior.
+- Tests: prefer getByRole, use shared factories from src/test/factories.ts, and test user-visible behavior.
 - Never modify kanban-backend/db.json.
 - Follow Conventional Commits.
