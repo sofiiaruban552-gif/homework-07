@@ -1,7 +1,25 @@
-import { getCardFormPayload, getNextCardOrder } from "./cardForm";
+import {
+  getCardFormPayload,
+  getInitialCardForm,
+  getNextCardOrder,
+} from "./cardForm";
 
 import { makeCard, makeCardForm } from "@/test/factories";
 import { checklistItems } from "@/test/fixtures";
+
+describe("getInitialCardForm", () => {
+  it.each([
+    ["returns empty values when userId is omitted", undefined, ""],
+    ["returns empty assignee when userId is zero", 0, ""],
+    ["returns the userId as assignee", 123, "123"],
+  ])("%s", (_description, userId, assignee) => {
+    expect(getInitialCardForm(userId)).toEqual({
+      title: "",
+      description: "",
+      assignee,
+    });
+  });
+});
 
 describe("getCardFormPayload", () => {
   it.each([
