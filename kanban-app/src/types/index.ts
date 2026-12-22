@@ -18,6 +18,9 @@ export interface ChecklistItem {
   text: string;
   done: boolean;
 }
+
+export type Label = "bug" | "feature" | "urgent" | "design";
+
 export interface Card {
   id: number;
   title: string;
@@ -25,10 +28,12 @@ export interface Card {
   columnId: Column["id"];
   order: number;
   assigneeId: User["id"] | null;
+  dueDate?: string | null;
+  labels?: Label[];
   createdAt: string;
   checklist: ChecklistItem[];
 }
 
 export type NewCard = Omit<Card, "id" | "createdAt">;
 
-export type CardForm = z.infer<typeof cardSchema>;
+export type CardForm = z.output<typeof cardSchema>;
