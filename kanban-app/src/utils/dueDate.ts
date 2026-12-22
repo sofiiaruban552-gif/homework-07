@@ -22,7 +22,7 @@ const toDateValue = (date: string): number | null => {
   return value;
 };
 
-export const getDueStatus = (
+const getDueStatus = (
   dueDate: string | null,
   today: string,
   isDone: boolean,
@@ -48,3 +48,4 @@ export const getDueStatus = (
 
   return "upcoming";
 };
+export default getDueStatus;

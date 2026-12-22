@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { getDueStatus } from "./dueDate";
+import getDueStatus from "./dueDate";
 
 describe("getDueStatus", () => {
   it.each([
