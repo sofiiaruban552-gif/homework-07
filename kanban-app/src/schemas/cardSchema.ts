@@ -1,4 +1,5 @@
 import { CARD_ERROR_MESSAGES } from "@/constants/error-messages";
+import { toDateValue } from "@/utils/dueDate";
 import { z } from "zod";
 
 export const cardSchema = z.object({
@@ -10,4 +11,22 @@ export const cardSchema = z.object({
     .min(5, CARD_ERROR_MESSAGES.DESCRIPTION_MIN_LENGTH),
 
   assignee: z.string(),
+
+  dueDate: z
+    .string()
+    .refine(
+      (value) => value === "" || toDateValue(value) !== null,
+      CARD_ERROR_MESSAGES.DUE_DATE_INVALID,
+    )
+    .nullable()
+    .optional(),
+
+  labels: z
+    .array(
+      z.enum(["bug", "feature", "urgent", "design"], {
+        error: CARD_ERROR_MESSAGES.LABEL_INVALID,
+      }),
+    )
+    .max(3, CARD_ERROR_MESSAGES.LABELS_MAX)
+    .optional(),
 });

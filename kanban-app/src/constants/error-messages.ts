@@ -18,6 +18,9 @@ export const ERROR_DETAILS = {
 export const CARD_ERROR_MESSAGES = {
   TITLE_REQUIRED: "Title is required",
   DESCRIPTION_MIN_LENGTH: "Description must be at least 5 characters",
+  DUE_DATE_INVALID: "Due date must use the YYYY-MM-DD format",
+  LABEL_INVALID: "Label is not supported",
+  LABELS_MAX: "A card can have at most 3 labels",
 } as const;
 
 export const API_ERROR_MESSAGES = {

@@ -1,6 +1,6 @@
 export type DueStatus = "none" | "upcoming" | "today" | "overdue";
 
-const toDateValue = (date: string): number | null => {
+export const toDateValue = (date: string): number | null => {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
 
   if (!match) {
