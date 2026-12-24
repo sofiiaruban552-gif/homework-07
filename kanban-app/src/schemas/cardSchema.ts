@@ -1,4 +1,5 @@
 import { CARD_ERROR_MESSAGES } from "@/constants/error-messages";
+import { LABELS } from "@/types";
 import { toDateValue } from "@/utils/dueDate";
 import { z } from "zod";
 
@@ -23,7 +24,7 @@ export const cardSchema = z.object({
 
   labels: z
     .array(
-      z.enum(["bug", "feature", "urgent", "design"], {
+      z.enum(LABELS, {
         error: CARD_ERROR_MESSAGES.LABEL_INVALID,
       }),
     )

@@ -19,7 +19,8 @@ export interface ChecklistItem {
   done: boolean;
 }
 
-export type Label = "bug" | "feature" | "urgent" | "design";
+export const LABELS = ["bug", "feature", "urgent", "design"] as const;
+export type Label = (typeof LABELS)[number];
 
 export interface Card {
   id: number;
