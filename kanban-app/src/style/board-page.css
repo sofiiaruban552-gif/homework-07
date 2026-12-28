@@ -54,7 +54,7 @@
   width: 48px;
   height: 48px;
 
-  color: #000;
+  color: var(--color-avatar-text);
   font-weight: var(--font-bold);
 }
 
@@ -275,29 +275,29 @@
 
   color: var(--color-text);
   background: var(--color-surface-hover);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: var(--font-semibold);
   text-transform: capitalize;
 }
 
 .label-chip--bug {
-  background: #ef4444;
-  color: #fff;
+  background: var(--color-label-bug);
+  color: var(--color-text-on-label);
 }
 
 .label-chip--feature {
-  background: #3b82f6;
-  color: #fff;
+  background: var(--color-label-feature);
+  color: var(--color-text-on-label);
 }
 
 .label-chip--urgent {
-  background: #f97316;
-  color: #fff;
+  background: var(--color-label-urgent);
+  color: var(--color-text-on-label);
 }
 
 .label-chip--design {
-  background: #8b5cf6;
-  color: #fff;
+  background: var(--color-label-design);
+  color: var(--color-text-on-label);
 }
 
 .card__due-date {
@@ -316,7 +316,7 @@
 }
 
 .card__due-date--today {
-  color: #eab308;
+  color: var(--color-due-today);
 }
 
 .card__footer {

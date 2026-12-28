@@ -27,12 +27,19 @@
   --color-warning: #ff9d4d;
   --color-danger: #ff5d73;
   --color-info: #5fd3ff;
+  --color-label-bug: #ef4444;
+  --color-label-feature: #3b82f6;
+  --color-label-urgent: #f97316;
+  --color-label-design: #8b5cf6;
+  --color-due-today: #eab308;
 
   /* Text */
   --color-text: #f4f5f7;
   --color-text-secondary: #a4a8b8;
   --color-text-muted: #72798d;
   --color-text-disabled: #585e70;
+  --color-text-on-label: #fff;
+  --color-avatar-text: #000;
 
   /* Avatars */
   --avatar-purple: #7c5cff;
