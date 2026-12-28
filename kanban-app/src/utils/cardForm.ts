@@ -6,8 +6,6 @@ export const getInitialCardForm = (
   title: "",
   description: "",
   assignee: userId ? String(userId) : "",
-  dueDate: "",
-  labels: [],
 });
 
 export const getCardFormPayload = (
@@ -17,8 +15,6 @@ export const getCardFormPayload = (
   title: data.title.trim(),
   description: data.description.trim(),
   assigneeId: data.assignee ? Number(data.assignee) : null,
-  dueDate: data.dueDate || null,
-  labels: data.labels ?? [],
   checklist,
 });
 
@@ -37,3 +33,4 @@ export const getNextCardOrder = (
     ) + 1
   );
 };
+

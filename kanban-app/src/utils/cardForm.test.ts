@@ -17,8 +17,6 @@ describe("getInitialCardForm", () => {
       title: "",
       description: "",
       assignee,
-      dueDate: "",
-      labels: [],
     });
   });
 });
@@ -32,15 +30,11 @@ describe("getCardFormPayload", () => {
         title: "  Test card  ",
         description: "  Test description  ",
         assignee: "123",
-        dueDate: "2026-12-27",
-        labels: ["bug", "urgent"],
       }),
       expected: {
         title: "Test card",
         description: "Test description",
         assigneeId: 123,
-        dueDate: "2026-12-27",
-        labels: ["bug", "urgent"],
         checklist: checklistItems,
       },
     },
@@ -54,8 +48,6 @@ describe("getCardFormPayload", () => {
         title: "Test card",
         description: "Test description",
         assigneeId: null,
-        dueDate: null,
-        labels: [],
         checklist: checklistItems,
       },
     },
