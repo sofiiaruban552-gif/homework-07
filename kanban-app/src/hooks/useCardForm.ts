@@ -48,6 +48,7 @@ const useCardForm = ({
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors },
   } = useForm<CardForm>({
     resolver: zodResolver(cardSchema),
@@ -78,6 +79,8 @@ const useCardForm = ({
       title: card.title,
       description: card.description,
       assignee: String(card.assigneeId ?? ""),
+      dueDate: card.dueDate ?? "",
+      labels: card.labels ?? [],
     });
 
     setChecklist(
@@ -140,6 +143,7 @@ const useCardForm = ({
   return {
     register,
     handleSubmit,
+    watch,
     errors,
 
     items,
@@ -155,4 +159,3 @@ const useCardForm = ({
 };
 
 export default useCardForm;
-

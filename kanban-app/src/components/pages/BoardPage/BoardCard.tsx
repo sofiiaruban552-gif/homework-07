@@ -16,6 +16,10 @@ import useBoardStore from "@/store/useBoardStore";
 
 import { getChecklistProgress } from "@/utils/checklist";
 import Avatar from "@/components/shared/Avatar";
+import getDueStatus, {
+  formatDate,
+  formatDisplayDate,
+} from "@/utils/dueDate";
 
 interface BoardCardProps {
   card: Card;
@@ -43,6 +47,14 @@ const BoardCard = ({ card, assignee, isOverlay = false }: BoardCardProps) => {
   });
 
   const { total, done, percent } = getChecklistProgress(card.checklist);
+  const today = formatDate(new Date());
+  const dueStatus = getDueStatus(card.dueDate ?? null, today, false);
+  const dueStatusLabel = {
+    overdue: "Overdue",
+    today: "Due today",
+    upcoming: "Upcoming",
+    none: "",
+  }[dueStatus];
 
   const handleOpenEdit = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
@@ -114,6 +126,32 @@ const BoardCard = ({ card, assignee, isOverlay = false }: BoardCardProps) => {
 
         <div className="card__content" {...(!isOverlay ? listeners : {})}>
           <p className="card__description">{card.description}</p>
+
+          {(card.labels?.length ?? 0) > 0 && (
+            <div className="card__labels">
+              {card.labels?.map((label) => (
+                <span
+                  key={label}
+                  className={`label-chip label-chip--${label}`}
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {card.dueDate && (
+            <time
+              className={clsx("card__due-date", {
+                "card__due-date--overdue": dueStatus === "overdue",
+                "card__due-date--today": dueStatus === "today",
+              })}
+              dateTime={card.dueDate}
+            >
+              Due {formatDisplayDate(card.dueDate)}
+              <span className="card__due-status">{dueStatusLabel}</span>
+            </time>
+          )}
 
           {total > 0 && (
             <div className="card__progress-row">

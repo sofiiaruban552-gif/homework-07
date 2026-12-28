@@ -11,6 +11,8 @@ import useCardForm from "@/hooks/useCardForm";
 import useUsersStore, { getAssigneeOptions } from "@/store/useUsersStore";
 import useBoardStore from "@/store/useBoardStore";
 import LoadingSpinner from "./LoadingSpinner";
+import { LABELS } from "@/types";
+import { MAX_CARD_LABELS } from "@/constants/card";
 
 interface CardModalProps {
   id?: number;
@@ -43,6 +45,7 @@ const CardModal = ({
   const {
     register,
     handleSubmit,
+    watch,
     errors,
     items,
     addItem,
@@ -65,6 +68,8 @@ const CardModal = ({
     resetForm();
     onClose();
   };
+
+  const selectedLabels = watch("labels") ?? [];
 
   if (!open) {
     return null;
@@ -116,6 +121,39 @@ const CardModal = ({
                 {...register("assignee")}
               />
 
+              <Input
+                id="due-date"
+                label="Due Date"
+                type="date"
+                {...register("dueDate")}
+                error={errors.dueDate?.message}
+              />
+
+              <fieldset className="labels">
+                <legend className="labels__title">Labels</legend>
+                <div className="labels__options">
+                  {LABELS.map((label) => (
+                    <label key={label} className="labels__option">
+                      <input
+                        type="checkbox"
+                        value={label}
+                        {...register("labels")}
+                        disabled={
+                          selectedLabels.length >= MAX_CARD_LABELS &&
+                          !selectedLabels.includes(label)
+                        }
+                      />
+                      <span className={`label-chip label-chip--${label}`}>
+                        {label}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+                {errors.labels?.message && (
+                  <p className="labels__error">{errors.labels.message}</p>
+                )}
+              </fieldset>
+
               <Checklist
                 items={isEdit ? (card?.checklist ?? []) : items}
                 onAddItem={isEdit ? undefined : addItem}
@@ -147,4 +185,3 @@ const CardModal = ({
 };
 
 export default CardModal;
-

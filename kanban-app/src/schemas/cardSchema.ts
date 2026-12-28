@@ -1,4 +1,5 @@
 import { CARD_ERROR_MESSAGES } from "@/constants/error-messages";
+import { MAX_CARD_LABELS } from "@/constants/card";
 import { LABELS } from "@/types";
 import { toDateValue } from "@/utils/dueDate";
 import { z } from "zod";
@@ -28,6 +29,6 @@ export const cardSchema = z.object({
         error: CARD_ERROR_MESSAGES.LABEL_INVALID,
       }),
     )
-    .max(3, CARD_ERROR_MESSAGES.LABELS_MAX)
+    .max(MAX_CARD_LABELS, CARD_ERROR_MESSAGES.LABELS_MAX)
     .optional(),
 });
