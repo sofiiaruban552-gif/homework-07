@@ -1,6 +1,19 @@
 import { describe, expect, it } from "vitest";
 
 import getDueStatus from "./dueDate";
+import { formatDate, formatDisplayDate } from "./dueDate";
+
+describe("formatDate", () => {
+  it("formats a local date as YYYY-MM-DD", () => {
+    expect(formatDate(new Date("2026-01-05T12:00:00"))).toBe("2026-01-05");
+  });
+});
+
+describe("formatDisplayDate", () => {
+  it("formats a date as DD.MM.YYYY", () => {
+    expect(formatDisplayDate("2026-01-05")).toBe("05.01.2026");
+  });
+});
 
 describe("getDueStatus", () => {
   it.each([

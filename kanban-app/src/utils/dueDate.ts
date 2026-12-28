@@ -1,5 +1,20 @@
 export type DueStatus = "none" | "upcoming" | "today" | "overdue";
 
+const MONTH_INDEX_OFFSET = 1;
+
+export const formatDate = (date: Date): string =>
+  [
+    String(date.getFullYear()),
+    String(date.getMonth() + MONTH_INDEX_OFFSET).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0"),
+  ].join("-");
+
+export const formatDisplayDate = (date: string): string => {
+  const [year, month, day] = date.split("-");
+
+  return `${day}.${month}.${year}`;
+};
+
 export const toDateValue = (date: string): number | null => {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
 
@@ -8,7 +23,11 @@ export const toDateValue = (date: string): number | null => {
   }
 
   const [, year, month, day] = match;
-  const value = Date.UTC(Number(year), Number(month) - 1, Number(day));
+  const value = Date.UTC(
+    Number(year),
+    Number(month) - MONTH_INDEX_OFFSET,
+    Number(day),
+  );
   const parsed = new Date(value);
 
   if (
