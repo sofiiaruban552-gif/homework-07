@@ -19,11 +19,58 @@
   max-height: calc(100vh - var(--space-8));
 
   overflow-y: auto;
+  scrollbar-width: auto;
 
-  padding: var(--space-8);
+  padding: 0 var(--space-4) var(--space-6) var(--space-6);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+
+.modal__card::-webkit-scrollbar {
+  width: var(--space-4);
+}
+
+.modal__card::-webkit-scrollbar-track {
+  margin-block: var(--space-1);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-round);
+  background: var(--color-bg);
+}
+
+.modal__card::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: var(--radius-round);
+  background: var(--color-text-muted);
+  background-clip: padding-box;
+}
+
+.modal__card::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+  background-clip: padding-box;
+}
+
+.modal__card::-webkit-scrollbar-button {
+  height: var(--space-6);
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px;
+}
+
+.modal__card::-webkit-scrollbar-button:vertical:decrement:start {
+  background-position: center calc(50% + var(--space-2));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 10 4-4 4 4' fill='none' stroke='%23a4a8b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.modal__card::-webkit-scrollbar-button:vertical:increment:end {
+  background-position: center calc(50% - var(--space-2));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23a4a8b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.modal__card::-webkit-scrollbar-button:vertical:increment:start,
+.modal__card::-webkit-scrollbar-button:vertical:decrement:end {
+  display: none;
 }
 
 .modal__form {
@@ -277,7 +324,7 @@
 .labels__options {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 .labels__option {
