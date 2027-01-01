@@ -71,7 +71,7 @@ const useCardForm = ({
   });
 
   useEffect(() => {
-    if (!card) {
+    if (!open || !card) {
       return;
     }
 
@@ -90,7 +90,7 @@ const useCardForm = ({
         done: item.done,
       })),
     );
-  }, [card, reset, setChecklist]);
+  }, [card, open, reset, setChecklist]);
 
   useEffect(() => {
     if (!open || isEdit) return;
