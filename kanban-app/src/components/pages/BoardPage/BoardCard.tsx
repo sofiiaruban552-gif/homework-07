@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { MouseEvent, PointerEvent } from "react";
+import type { MouseEvent, PointerEvent, TransitionEvent } from "react";
 import clsx from "clsx";
 
 import { useSortable } from "@dnd-kit/sortable";
@@ -71,8 +71,12 @@ const BoardCard = ({ card, assignee, isOverlay = false }: BoardCardProps) => {
     event.stopPropagation();
   };
 
-  const handleAnimationEnd = () => {
-    if (isRemoving) {
+  const handleTransitionEnd = (event: TransitionEvent<HTMLElement>) => {
+    if (
+      isRemoving &&
+      event.target === event.currentTarget &&
+      event.propertyName === "opacity"
+    ) {
       void removeCard(card.id);
     }
   };
@@ -90,7 +94,7 @@ const BoardCard = ({ card, assignee, isOverlay = false }: BoardCardProps) => {
         ref={isOverlay ? undefined : setNodeRef}
         {...(!isOverlay ? attributes : {})}
         style={isOverlay ? undefined : style}
-        onAnimationEnd={isOverlay ? undefined : handleAnimationEnd}
+        onTransitionEnd={isOverlay ? undefined : handleTransitionEnd}
         className={clsx("card", {
           "card--removing": isRemoving,
         })}
