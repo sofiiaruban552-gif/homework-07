@@ -10,6 +10,7 @@ import type { Card, User } from "@/types";
 
 import Button from "@/components/shared/Button";
 import CardModal from "@/components/shared/CardModal";
+import LabelChip from "@/components/shared/LabelChip";
 
 import useModal from "@/hooks/useModal";
 import useBoardStore from "@/store/useBoardStore";
@@ -130,12 +131,7 @@ const BoardCard = ({ card, assignee, isOverlay = false }: BoardCardProps) => {
           {(card.labels?.length ?? 0) > 0 && (
             <div className="card__labels">
               {card.labels?.map((label) => (
-                <span
-                  key={label}
-                  className={`label-chip label-chip--${label}`}
-                >
-                  {label}
-                </span>
+                <LabelChip key={label} label={label} />
               ))}
             </div>
           )}

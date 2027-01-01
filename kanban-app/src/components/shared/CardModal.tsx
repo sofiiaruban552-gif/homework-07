@@ -13,6 +13,7 @@ import useBoardStore from "@/store/useBoardStore";
 import LoadingSpinner from "./LoadingSpinner";
 import { LABELS } from "@/types";
 import { MAX_CARD_LABELS } from "@/constants/card";
+import LabelChip from "./LabelChip";
 
 interface CardModalProps {
   id?: number;
@@ -143,9 +144,7 @@ const CardModal = ({
                           !selectedLabels.includes(label)
                         }
                       />
-                      <span className={`label-chip label-chip--${label}`}>
-                        {label}
-                      </span>
+                      <LabelChip label={label} />
                     </label>
                   ))}
                 </div>
